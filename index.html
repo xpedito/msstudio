@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS Studio | Gravação de Toadas, Ciranda, Forró e Ritmos Amazônicos</title>
+  <meta
+    name="description"
+    content="MS Studio em Parintins. Gravação de toadas, ciranda, forró e ritmos amazônicos. Atendimento em Parintins, Maués, Juruti, Santarém e região."
+  />
+  <meta name="theme-color" content="#09090d" />
+
+  <style>
+    :root{
+      --bg:#09090d;
+      --bg-2:#101018;
+      --bg-3:#141420;
+      --surface:rgba(255,255,255,0.045);
+      --surface-strong:rgba(255,255,255,0.08);
+      --line:rgba(255,255,255,0.09);
+      --text:#f5f7fb;
+      --muted:#aeb6ca;
+      --white:#fff;
+      --accent:#a855f7;
+      --accent-2:#6366f1;
+      --accent-3:#06b6d4;
+      --gold:#f5c46b;
+      --green:#22c55e;
+      --shadow:0 24px 80px rgba(0,0,0,.5);
+      --radius-xl:32px;
+      --radius-lg:24px;
+      --radius-md:18px;
+      --max:1200px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(168,85,247,.16), transparent 22%),
+        radial-gradient(circle at 90% 10%, rgba(6,182,212,.12), transparent 20%),
+        radial-gradient(circle at 50% 100%, rgba(245,196,107,.06), transparent 24%),
+        linear-gradient(180deg, #09090d 0%, #0c0c12 30%, #09090d 100%);
+      overflow-x:hidden;
+      cursor:default;
+      position: relative;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.012) 1px, transparent 1px);
+      background-size:48px 48px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+      opacity:.30;
+      z-index:0;
+    }
+
+    #ambientFX{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:-1;
+      opacity:.42;
+      display:block;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .page{
+      position:relative;
+      z-index:2;
+    }
+
+    .container{
+      width:min(var(--max), calc(100% - 32px));
+      margin:0 auto;
+      position:relative;
+    }
+
+    .section{
+      padding:96px 0;
+      position:relative;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:.02em;
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),var(--accent));
+      box-shadow:0 0 16px rgba(245,196,107,.5);
+    }
+
+    .section-label{
+      display:block;
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      font-size:13px;
+      font-weight:800;
+      margin-bottom:16px;
+    }
+
+    .title{
+      font-size:clamp(34px, 6vw, 72px);
+      line-height:1.02;
+      letter-spacing:-.04em;
+      font-weight:900;
+    }
+
+    .title span{
+      background:linear-gradient(135deg, #fff 0%, #f5c46b 28%, #a855f7 58%, #06b6d4 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .section-title{
+      font-size:clamp(28px, 4vw, 48px);
+      line-height:1.08;
+      letter-spacing:-.035em;
+      font-weight:850;
+      max-width:900px;
+    }
+
+    .subtitle,
+    .section-text{
+      margin-top:18px;
+      max-width:820px;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.75;
+    }
+
+    .btn-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:32px;
+    }
+
+    .btn{
+      --mx:50%;
+      --my:50%;
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      min-height:58px;
+      padding:0 24px;
+      border-radius:18px;
+      border:1px solid transparent;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      color:#fff;
+      font-weight:800;
+      letter-spacing:.01em;
+      transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+      white-space:nowrap;
+      cursor:pointer;
+    }
+
+    .btn::before{
+      content:"";
+      position:absolute;
+      left:var(--mx);
+      top:var(--my);
+      width:0;
+      height:0;
+      transform:translate(-50%, -50%);
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(255,255,255,.34) 0%, rgba(255,255,255,.18) 28%, rgba(255,255,255,.08) 52%, rgba(255,255,255,0) 74%);
+      opacity:0;
+      transition:width .22s ease, height .22s ease, opacity .22s ease;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .btn:hover::before{
+      width:260px;
+      height:260px;
+      opacity:1;
+    }
+
+    .btn > *{
+      position:relative;
+      z-index:1;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow:0 18px 40px rgba(99,102,241,.24);
+    }
+
+    .btn-primary:hover{
+      box-shadow:0 24px 50px rgba(99,102,241,.34);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.05);
+      border-color:rgba(255,255,255,.1);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,.08);
+      border-color:rgba(255,255,255,.16);
+    }
+
+    .btn-whatsapp{
+      background:linear-gradient(135deg,#16a34a,#22c55e);
+      box-shadow:0 18px 40px rgba(34,197,94,.24);
+    }
+
+    .btn-whatsapp:hover{
+      box-shadow:0 24px 50px rgba(34,197,94,.34);
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      backdrop-filter:blur(18px);
+      background:rgba(9,9,13,.62);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    .nav{
+      min-height:84px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .brand-logo{
+      width:56px;
+      height:56px;
+      object-fit:contain;
+      border-radius:16px;
+      background:#000;
+      padding:6px;
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 8px 24px rgba(0,0,0,.3);
+    }
+
+    .brand-text strong{
+      display:block;
+      font-size:18px;
+      line-height:1.1;
+      font-weight:800;
+    }
+
+    .brand-text span{
+      display:block;
+      color:var(--muted);
+      font-size:14px;
+      margin-top:4px;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+
+    .nav-links a{
+      color:var(--muted);
+      font-size:15px;
+      font-weight:700;
+      transition:.2s ease;
+    }
+
+    .nav-links a:hover{
+      color:#fff;
+    }
+
+    .menu-toggle{
+      display:none;
+      padding:10px 14px;
+      border-radius:14px;
+      background:transparent;
+      border:1px solid rgba(255,255,255,.12);
+      color:#fff;
+      font-weight:800;
+    }
+
+    .mobile-nav{
+      display:none;
+      padding-bottom:16px;
+    }
+
+    .mobile-nav a{
+      display:block;
+      padding:12px 0;
+      color:var(--muted);
+      border-bottom:1px solid rgba(255,255,255,.06);
+      font-weight:700;
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:80px 0 56px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      gap:34px;
+      align-items:center;
+    }
+
+    .hero-points{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:14px;
+      margin-top:30px;
+    }
+
+    .hero-point{
+      padding:18px;
+      border-radius:20px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(10px);
+    }
+
+    .hero-point strong{
+      display:block;
+      margin-bottom:6px;
+      font-size:16px;
+    }
+
+    .hero-point span{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    .hero-visual{
+      position:relative;
+      min-height:620px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .glow{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(70px);
+      opacity:.7;
+      pointer-events:none;
+    }
+
+    .glow-1{
+      width:260px;
+      height:260px;
+      background:rgba(168,85,247,.32);
+      top:40px;
+      right:10px;
+    }
+
+    .glow-2{
+      width:240px;
+      height:240px;
+      background:rgba(6,182,212,.24);
+      bottom:30px;
+      left:0;
+    }
+
+    .glow-3{
+      width:180px;
+      height:180px;
+      background:rgba(245,196,107,.16);
+      top:50%;
+      left:10%;
+    }
+
+    .cinema-card{
+      position:relative;
+      width:100%;
+      max-width:500px;
+      padding:28px;
+      border-radius:32px;
+      border:1px solid rgba(255,255,255,.1);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter:blur(14px);
+    }
+
+    .cinema-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(135deg, rgba(245,196,107,.10), transparent 35%),
+        linear-gradient(180deg, transparent 42%, rgba(168,85,247,.10)),
+        radial-gradient(circle at 80% 15%, rgba(6,182,212,.12), transparent 25%);
+      pointer-events:none;
+    }
+
+    .card-top{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      align-items:center;
+      margin-bottom:28px;
+      position:relative;
+      z-index:1;
+    }
+
+    .logo-box{
+      width:112px;
+      height:112px;
+      border-radius:24px;
+      background:#000;
+      border:1px solid rgba(255,255,255,.1);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+    }
+
+    .logo-box img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+    }
+
+    .sound-bars{
+      display:flex;
+      align-items:flex-end;
+      gap:8px;
+      height:58px;
+    }
+
+    .sound-bars span{
+      width:8px;
+      border-radius:999px;
+      background:linear-gradient(180deg,var(--gold),var(--accent),var(--accent-3));
+      animation:pulse 1.2s infinite ease-in-out;
+      opacity:.94;
+    }
+
+    .sound-bars span:nth-child(1){height:18px; animation-delay:.1s;}
+    .sound-bars span:nth-child(2){height:42px; animation-delay:.2s;}
+    .sound-bars span:nth-child(3){height:28px; animation-delay:.3s;}
+    .sound-bars span:nth-child(4){height:52px; animation-delay:.4s;}
+    .sound-bars span:nth-child(5){height:26px; animation-delay:.5s;}
+    .sound-bars span:nth-child(6){height:36px; animation-delay:.6s;}
+
+    @keyframes pulse{
+      0%,100%{transform:scaleY(1);opacity:.78;}
+      50%{transform:scaleY(1.18);opacity:1;}
+    }
+
+    .studio-panel{
+      position:relative;
+      z-index:1;
+      padding:22px;
+      border-radius:22px;
+      background:rgba(0,0,0,.24);
+      border:1px solid rgba(255,255,255,.08);
+      margin-bottom:16px;
+    }
+
+    .studio-panel h3{
+      font-size:20px;
+      margin-bottom:10px;
+    }
+
+    .studio-panel p{
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    .mini-grid{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+
+    .mini-box{
+      padding:14px;
+      border-radius:16px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .mini-box strong{
+      display:block;
+      font-size:14px;
+      margin-bottom:4px;
+    }
+
+    .mini-box span{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:26px;
+      align-items:center;
+    }
+
+    .feature-box,
+    .showcase,
+    .card,
+    .portfolio-item,
+    .contact-panel,
+    .testimonial{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(12px);
+    }
+
+    .feature-box{
+      padding:30px;
+    }
+
+    .list{
+      display:grid;
+      gap:14px;
+      margin-top:22px;
+    }
+
+    .list-item{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      color:var(--muted);
+      line-height:1.7;
+      font-size:16px;
+    }
+
+    .check{
+      flex:0 0 28px;
+      width:28px;
+      height:28px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,var(--gold),var(--accent));
+      color:#111;
+      font-size:14px;
+      font-weight:900;
+      margin-top:2px;
+      box-shadow:0 8px 22px rgba(245,196,107,.22);
+    }
+
+    .showcase{
+      position:relative;
+      min-height:450px;
+      overflow:hidden;
+      padding:30px;
+      background:
+        linear-gradient(140deg, rgba(168,85,247,.16), rgba(6,182,212,.08)),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+    }
+
+    .showcase::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,.03) 0,
+          rgba(255,255,255,.03) 1px,
+          transparent 1px,
+          transparent 52px
+        );
+      opacity:.15;
+      pointer-events:none;
+    }
+
+    .showcase h3{
+      font-size:30px;
+      max-width:360px;
+      line-height:1.1;
+      position:relative;
+      z-index:1;
+    }
+
+    .showcase p{
+      max-width:440px;
+      color:var(--muted);
+      margin-top:14px;
+      line-height:1.7;
+      position:relative;
+      z-index:1;
+    }
+
+    .wave{
+      position:relative;
+      z-index:1;
+      height:160px;
+      border-radius:24px;
+      margin-top:34px;
+      background:
+        radial-gradient(circle at 8% 50%, rgba(245,196,107,.95) 0 3px, transparent 4px),
+        radial-gradient(circle at 18% 42%, rgba(168,85,247,.95) 0 4px, transparent 5px),
+        radial-gradient(circle at 28% 58%, rgba(6,182,212,.95) 0 3px, transparent 4px),
+        radial-gradient(circle at 38% 46%, rgba(245,196,107,.95) 0 4px, transparent 5px),
+        radial-gradient(circle at 48% 54%, rgba(168,85,247,.95) 0 3px, transparent 4px),
+        radial-gradient(circle at 58% 44%, rgba(6,182,212,.95) 0 4px, transparent 5px),
+        radial-gradient(circle at 68% 56%, rgba(245,196,107,.95) 0 3px, transparent 4px),
+        radial-gradient(circle at 78% 45%, rgba(168,85,247,.95) 0 4px, transparent 5px),
+        radial-gradient(circle at 88% 50%, rgba(6,182,212,.95) 0 3px, transparent 4px);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.08);
+      background-color:rgba(255,255,255,.03);
+    }
+
+    .wave::before{
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      top:50%;
+      height:2px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
+    }
+
+    .services-grid,
+    .portfolio-grid,
+    .testimonials-grid{
+      display:grid;
+      gap:18px;
+      margin-top:34px;
+    }
+
+    .services-grid{
+      grid-template-columns:repeat(3,1fr);
+    }
+
+    .portfolio-grid{
+      grid-template-columns:repeat(3,1fr);
+    }
+
+    .testimonials-grid{
+      grid-template-columns:repeat(3,1fr);
+    }
+
+    .card{
+      padding:26px;
+      transition:.25s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      border-color:rgba(255,255,255,.14);
+      background:rgba(255,255,255,.065);
+    }
+
+    .icon{
+      width:56px;
+      height:56px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      margin-bottom:18px;
+      background:linear-gradient(135deg, rgba(245,196,107,.18), rgba(168,85,247,.18), rgba(6,182,212,.14));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 10px 24px rgba(0,0,0,.18);
+    }
+
+    .card h3{
+      font-size:21px;
+      margin-bottom:10px;
+    }
+
+    .card p{
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    .portfolio-item{
+      position:relative;
+      overflow:hidden;
+      min-height:280px;
+      padding:26px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(0,0,0,.38)),
+        linear-gradient(135deg, rgba(168,85,247,.14), rgba(6,182,212,.08));
+    }
+
+    .portfolio-item::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at top right, rgba(245,196,107,.18), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(168,85,247,.18), transparent 24%);
+      pointer-events:none;
+    }
+
+    .portfolio-tag{
+      position:absolute;
+      top:18px;
+      left:18px;
+      z-index:1;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.1);
+      color:#fff;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+
+    .portfolio-item h3,
+    .portfolio-item p{
+      position:relative;
+      z-index:1;
+    }
+
+    .portfolio-item h3{
+      font-size:24px;
+      line-height:1.15;
+      margin-bottom:10px;
+    }
+
+    .portfolio-item p{
+      color:var(--muted);
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    .testimonial{
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      min-height:100%;
+    }
+
+    .testimonial-top{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .testimonial-photo{
+      width:68px;
+      height:68px;
+      border-radius:20px;
+      overflow:hidden;
+      flex:0 0 68px;
+      background:linear-gradient(135deg, rgba(168,85,247,.22), rgba(6,182,212,.18));
+      border:1px solid rgba(255,255,255,.1);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-size:12px;
+      text-align:center;
+      padding:8px;
+    }
+
+    .testimonial-photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .testimonial-author strong{
+      display:block;
+      font-size:17px;
+      margin-bottom:4px;
+    }
+
+    .testimonial-author span{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .testimonial-quote{
+      color:var(--text);
+      font-size:16px;
+      line-height:1.8;
+    }
+
+    .testimonial-note{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+      margin-top:auto;
+    }
+
+    .regional-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:22px;
+      align-items:start;
+      margin-top:34px;
+    }
+
+    .city-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .city-pill{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.09);
+      color:var(--text);
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .contact-panel{
+      padding:28px;
+    }
+
+    .contact-panel h3{
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    .contact-panel p{
+      color:var(--muted);
+      line-height:1.7;
+      margin-bottom:20px;
+    }
+
+    .contact-item{
+      padding:14px 0;
+      border-bottom:1px solid rgba(255,255,255,.07);
+    }
+
+    .contact-item:last-child{
+      border-bottom:none;
+      padding-bottom:0;
+    }
+
+    .contact-item strong{
+      display:block;
+      font-size:15px;
+      margin-bottom:4px;
+    }
+
+    .contact-item span,
+    .contact-item a{
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.6;
+    }
+
+    .map-link{
+      color:#fff !important;
+      text-decoration:underline;
+      text-decoration-color:rgba(255,255,255,.3);
+      text-underline-offset:3px;
+    }
+
+    footer{
+      border-top:1px solid rgba(255,255,255,.06);
+      padding:28px 0 40px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:20px;
+      align-items:center;
+    }
+
+    .footer-brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .footer-brand img{
+      width:46px;
+      height:46px;
+      border-radius:12px;
+      object-fit:contain;
+      background:#000;
+      padding:6px;
+      border:1px solid rgba(255,255,255,.07);
+    }
+
+    .footer-copy{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    .socials{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .social{
+      width:46px;
+      height:46px;
+      border-radius:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      color:#fff;
+      font-weight:800;
+      transition:.2s ease;
+    }
+
+    .social:hover{
+      transform:translateY(-2px);
+      background:rgba(255,255,255,.08);
+    }
+
+    .whatsapp-float{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:120;
+      width:62px;
+      height:62px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#16a34a,#22c55e);
+      color:#fff;
+      font-size:26px;
+      box-shadow:0 18px 34px rgba(34,197,94,.34);
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(34px) scale(.985);
+      transition:opacity .8s ease, transform .8s ease;
+      will-change:transform, opacity;
+    }
+
+    .reveal.is-visible{
+      opacity:1;
+      transform:translateY(0) scale(1);
+    }
+
+    @media (max-width:1080px){
+      .hero-grid,
+      .split,
+      .regional-grid,
+      .footer-grid{
+        grid-template-columns:1fr;
+      }
+
+      .services-grid,
+      .portfolio-grid,
+      .testimonials-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .hero-visual{
+        min-height:unset;
+      }
+    }
+
+    @media (max-width:768px){
+      .section{
+        padding:72px 0;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .menu-toggle{
+        display:inline-flex;
+      }
+
+      .mobile-nav.active{
+        display:block;
+      }
+
+      .hero{
+        padding-top:48px;
+      }
+
+      .hero-points,
+      .services-grid,
+      .portfolio-grid,
+      .testimonials-grid{
+        grid-template-columns:1fr;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .btn-row{
+        flex-direction:column;
+      }
+
+      .subtitle,
+      .section-text{
+        font-size:16px;
+      }
+
+      .cinema-card{
+        padding:22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambientFX" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <header>
+      <div class="container">
+        <div class="nav">
+          <a href="#inicio" class="brand">
+            <img src="logomsstudio.jpeg" alt="Logo MS Studio" class="brand-logo" />
+            <div class="brand-text">
+              <strong>MS Studio</strong>
+              <span>Gravação musical em Parintins e região</span>
+            </div>
+          </a>
+
+          <nav class="nav-links">
+            <a href="#sobre">Sobre</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#portfolio">Portfólio</a>
+            <a href="#depoimentos">Depoimentos</a>
+            <a href="#regional">Contato</a>
+          </nav>
+
+          <button class="menu-toggle" id="menuToggle">Menu</button>
+        </div>
+
+        <div class="mobile-nav" id="mobileNav">
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#regional">Contato</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="reveal">
+              <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                Toadas, ciranda, forró e ritmos amazônicos
+              </div>
+
+              <h1 class="title" style="margin-top:20px;">
+                O som da região ganha <span>força, identidade e presença</span> no MS Studio.
+              </h1>
+
+              <p class="subtitle">
+                O <strong>MS Studio</strong> é um estúdio de gravação musical em <strong>Parintins</strong>,
+                especializado em produções que valorizam a cultura, a emoção e a força da música regional.
+                Com foco em <strong>toadas, ciranda, forró e ritmos amazônicos</strong>, o estúdio atende artistas,
+                grupos, compositores e projetos autorais que querem transformar sua música em um trabalho mais profissional,
+                marcante e pronto para circular com qualidade.
+              </p>
+
+              <div class="btn-row">
+                <a href="https://wa.me/5592992087961?text=Ol%C3%A1%2C%20quero%20gravar%20no%20MS%20Studio." target="_blank" class="btn btn-whatsapp glow-btn">
+                  <span>Chamar no WhatsApp</span>
+                </a>
+                <a href="#portfolio" class="btn btn-primary glow-btn">
+                  <span>Ver portfólio</span>
+                </a>
+                <a href="#depoimentos" class="btn btn-secondary glow-btn">
+                  <span>Ver depoimentos</span>
+                </a>
+              </div>
+
+              <div class="hero-points">
+                <div class="hero-point">
+                  <strong>Produção com identidade regional</strong>
+                  <span>Toadas, ciranda, forró e ritmos amazônicos com mais presença, clareza e emoção.</span>
+                </div>
+                <div class="hero-point">
+                  <strong>Acabamento profissional</strong>
+                  <span>Gravação, direção, mixagem e finalização para valorizar cada interpretação.</span>
+                </div>
+                <div class="hero-point">
+                  <strong>Atendimento além de Parintins</strong>
+                  <span>Projetos de cidades vizinhas, Baixo Amazonas e oeste do Pará.</span>
+                </div>
+                <div class="hero-point">
+                  <strong>Visual e som premium</strong>
+                  <span>Uma proposta moderna para artistas que querem elevar a força do seu trabalho.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual reveal">
+              <div class="glow glow-1"></div>
+              <div class="glow glow-2"></div>
+              <div class="glow glow-3"></div>
+
+              <div class="cinema-card">
+                <div class="card-top">
+                  <div class="logo-box">
+                    <img src="logomsstudio.jpeg" alt="Logo MS Studio" />
+                  </div>
+
+                  <div class="sound-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <div class="studio-panel">
+                  <h3>MS Studio</h3>
+                  <p>
+                    Um espaço criado para transformar ritmos da Amazônia em produções com mais impacto,
+                    sofisticação e verdade. Aqui, tradição regional e acabamento moderno caminham juntos.
+                  </p>
+
+                  <div class="mini-grid">
+                    <div class="mini-box">
+                      <strong>Cidade-base</strong>
+                      <span>Parintins - AM</span>
+                    </div>
+                    <div class="mini-box">
+                      <strong>Contato</strong>
+                      <span>`92 992087961`</span>
+                    </div>
+                    <div class="mini-box">
+                      <strong>Especialidade</strong>
+                      <span>Toadas, ciranda, forró e ritmos amazônicos</span>
+                    </div>
+                    <div class="mini-box">
+                      <strong>Perfil</strong>
+                      <span>Estúdio musical premium e regional</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="studio-panel" style="margin-bottom:0;">
+                  <h3>Som que representa sua origem</h3>
+                  <p>
+                    Cada faixa pode carregar mais presença, emoção e identidade quando é produzida
+                    com cuidado técnico e sensibilidade artística.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="sobre">
+        <div class="container">
+          <span class="section-label">Sobre</span>
+          <h2 class="section-title">O MS Studio valoriza a musicalidade da Amazônia com uma produção que respeita a raiz e entrega qualidade profissional.</h2>
+          <p class="section-text">
+            Em Parintins, onde a música tem força cultural, emocional e coletiva, o <strong>MS Studio</strong> foi pensado
+            para artistas que desejam gravar com mais personalidade e acabamento. A proposta do estúdio é preservar a essência
+            de cada ritmo e, ao mesmo tempo, entregar um resultado sonoro mais forte, moderno e preparado para circular em shows,
+            redes sociais, plataformas digitais e projetos autorais.
+          </p>
+
+          <div class="split" style="margin-top:34px;">
+            <div class="feature-box">
+              <h3 style="font-size:28px; line-height:1.15;">Produção musical com identidade, sensibilidade e presença</h3>
+
+              <div class="list">
+                <div class="list-item">
+                  <div class="check">✓</div>
+                  <div>
+                    <strong>Valorização da cultura regional</strong>
+                    O estúdio trabalha com gêneros que fazem parte da identidade amazônica, como toadas, ciranda, forró e outros ritmos da região.
+                  </div>
+                </div>
+
+                <div class="list-item">
+                  <div class="check">✓</div>
+                  <div>
+                    <strong>Cuidado artístico em cada gravação</strong>
+                    Cada projeto recebe atenção desde a interpretação até o acabamento, para que a música mantenha sua verdade e ganhe mais força.
+                  </div>
+                </div>
+
+                <div class="list-item">
+                  <div class="check">✓</div>
+                  <div>
+                    <strong>Espaço para artistas, grupos e projetos autorais</strong>
+                    O MS Studio atende cantores, músicos, compositores, grupos folclóricos e propostas musicais que querem elevar seu nível de produção.
+                  </div>
+                </div>
+
+                <div class="list-item">
+                  <div class="check">✓</div>
+                  <div>
+                    <strong>Imagem profissional para som profissional</strong>
+                    A estética da marca e da página reforça a percepção de valor e transmite um posicionamento mais premium para o estúdio.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase">
+              <div>
+                <span class="section-label" style="margin-bottom:10px;">Atmosfera</span>
+                <h3>Uma estética cinematográfica para um estúdio com assinatura musical própria.</h3>
+                <p>
+                  O visual escuro, os brilhos sutis e os tons de dourado, roxo e ciano ajudam a construir uma presença mais sofisticada.
+                  Isso cria uma experiência que combina com artistas que querem mais do que apenas gravar: querem marcar presença.
+                </p>
+              </div>
+
+              <div class="wave"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="servicos">
+        <div class="container">
+          <span class="section-label">Serviços</span>
+          <h2 class="section-title">Serviços pensados para ritmos regionais, artistas autorais e projetos que querem mais impacto.</h2>
+          <p class="section-text">
+            O MS Studio atende trabalhos que precisam de identidade, direção e finalização profissional. A ideia é fazer com que
+            cada faixa soe mais forte sem perder sua raiz.
+          </p>
+
+          <div class="services-grid">
+            <article class="card">
+              <div class="icon">🎙</div>
+              <h3>Gravação de toadas</h3>
+              <p>
+                Captação e produção voltadas para a força interpretativa, poética e percussiva das toadas, preservando sua essência e ampliando sua presença sonora.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon">🥁</div>
+              <h3>Gravação de ciranda</h3>
+              <p>
+                Produções que respeitam o movimento, o corpo coletivo e a identidade tradicional da ciranda, com um resultado mais limpo e envolvente.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon">🪗</div>
+              <h3>Produção de forró</h3>
+              <p>
+                Faixas com mais balanço, clareza e energia, pensadas para destacar o estilo sem perder a naturalidade da performance.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon">🌿</div>
+              <h3>Ritmos amazônicos</h3>
+              <p>
+                Projetos inspirados nas sonoridades da região, com atenção à identidade cultural, aos arranjos e à assinatura musical de cada trabalho.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon">🎚</div>
+              <h3>Mixagem e finalização</h3>
+              <p>
+                Ajustes que deixam a música mais equilibrada, envolvente e pronta para shows, divulgação, redes sociais e plataformas digitais.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="icon">🚀</div>
+              <h3>Projetos autorais</h3>
+              <p>
+                Atendimento para artistas independentes, grupos culturais e músicos da região que querem registrar suas obras com mais profissionalismo.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="portfolio">
+        <div class="container">
+          <span class="section-label">Portfólio musical</span>
+          <h2 class="section-title">Uma estrutura pronta para destacar estilos, produções e a identidade sonora do MS Studio.</h2>
+          <p class="section-text">
+            Esta área pode receber projetos reais, nomes de artistas, capas, links e trechos de áudio. Por enquanto, ela já está organizada
+            para apresentar as linhas principais do trabalho do estúdio.
+          </p>
+
+          <div class="portfolio-grid">
+            <article class="portfolio-item">
+              <span class="portfolio-tag">Toadas</span>
+              <h3>Produções com força poética e identidade folclórica</h3>
+              <p>
+                Espaço ideal para destacar gravações que carregam emoção, narrativa, percussão e a energia própria das toadas da região.
+              </p>
+            </article>
+
+            <article class="portfolio-item">
+              <span class="portfolio-tag">Ciranda</span>
+              <h3>Projetos que valorizam tradição, movimento e coletividade</h3>
+              <p>
+                Uma área para apresentar trabalhos com sonoridade envolvente, presença cultural e sensibilidade artística.
+              </p>
+            </article>
+
+            <article class="portfolio-item">
+              <span class="portfolio-tag">Forró & Regional</span>
+              <h3>Faixas com energia, balanço e acabamento profissional</h3>
+              <p>
+                Ideal para mostrar singles, produções autorais e projetos com apelo popular, regional e contemporâneo.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="depoimentos">
+        <div class="container">
+          <span class="section-label">Depoimentos</span>
+          <h2 class="section-title">Depoimentos reais com espaço para fotos dos artistas e clientes.</h2>
+          <p class="section-text">
+            Abaixo deixei a estrutura pronta para você inserir depoimentos reais. Cada bloco já tem espaço reservado para foto,
+            nome, contexto do projeto e fala do cliente.
+          </p>
+
+          <div class="testimonials-grid">
+            <article class="testimonial">
+              <div class="testimonial-top">
+                <div class="testimonial-photo">
+                  <span>Foto do artista</span>
+                </div>
+                <div class="testimonial-author">
+                  <strong>Nome do artista</strong>
+                  <span>Projeto de toada / single / álbum</span>
+                </div>
+              </div>
+              <p class="testimonial-quote">
+                “Escreva aqui um depoimento real do cliente falando sobre a experiência de gravação, atendimento,
+                qualidade do som e resultado final.”
+              </p>
+              <p class="testimonial-note">
+                Substitua este bloco pela foto real e pelo depoimento verdadeiro assim que estiver disponível.
+              </p>
+            </article>
+
+            <article class="testimonial">
+              <div class="testimonial-top">
+                <div class="testimonial-photo">
+                  <span>Foto do cliente</span>
+                </div>
+                <div class="testimonial-author">
+                  <strong>Nome do cliente</strong>
+                  <span>Projeto de ciranda / gravação regional</span>
+                </div>
+              </div>
+              <p class="testimonial-quote">
+                “Escreva aqui um depoimento real destacando a recepção, o cuidado no processo e a qualidade entregue pelo estúdio.”
+              </p>
+              <p class="testimonial-note">
+                Ideal para usar falas curtas, fortes e verdadeiras, com autorização do cliente.
+              </p>
+            </article>
+
+            <article class="testimonial">
+              <div class="testimonial-top">
+                <div class="testimonial-photo">
+                  <span>Foto do grupo</span>
+                </div>
+                <div class="testimonial-author">
+                  <strong>Nome do grupo</strong>
+                  <span>Forró / projeto autoral / ritmo amazônico</span>
+                </div>
+              </div>
+              <p class="testimonial-quote">
+                “Escreva aqui um depoimento real sobre a estrutura, o resultado da produção e a confiança no trabalho do MS Studio.”
+              </p>
+              <p class="testimonial-note">
+                Você também pode substituir por prints autorizados de mensagens ou avaliações.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="regional">
+        <div class="container">
+          <span class="section-label">Contato e atendimento regional</span>
+          <h2 class="section-title">Parintins como base, com atendimento para cidades vizinhas, Baixo Amazonas e oeste do Pará.</h2>
+          <p class="section-text">
+            Além de atender artistas de <strong>Parintins</strong>, o <strong>MS Studio</strong> também recebe projetos de cidades próximas
+            e de regiões com forte conexão cultural com a música amazônica. Isso amplia o alcance do estúdio para músicos, grupos e propostas
+            que circulam entre o <strong>Amazonas</strong> e o <strong>Pará</strong>.
+          </p>
+
+          <div class="regional-grid">
+            <div class="feature-box">
+              <h3 style="font-size:28px; line-height:1.15;">Regiões e cidades que fazem sentido no posicionamento do estúdio</h3>
+              <p class="section-text" style="margin-top:14px;">
+                Você pode comunicar essa área de atuação de forma mais profissional usando a ideia de
+                <strong>Parintins, cidades vizinhas, Baixo Amazonas e oeste do Pará</strong>.
+              </p>
+
+              <div class="city-list">
+                <span class="city-pill">Parintins</span>
+                <span class="city-pill">Barreirinha</span>
+                <span class="city-pill">Nhamundá</span>
+                <span class="city-pill">Boa Vista do Ramos</span>
+                <span class="city-pill">Maués</span>
+                <span class="city-pill">Urucurituba</span>
+                <span class="city-pill">Juruti</span>
+                <span class="city-pill">Santarém</span>
+                <span class="city-pill">Terra Santa</span>
+                <span class="city-pill">Oriximiná</span>
+                <span class="city-pill">Comunidades da região</span>
+              </div>
+
+              <p class="section-text">
+                Isso transmite melhor a dimensão regional do estúdio e reforça sua presença musical além do município.
+              </p>
+            </div>
+
+            <aside class="contact-panel">
+              <h3>Contato e presença digital</h3>
+              <p>
+                Deixe o contato acessível para facilitar agendamentos, orçamentos e novas conexões com artistas da região.
+              </p>
+
+              <div class="contact-item">
+                <strong>Estúdio</strong>
+                <span>MS Studio</span>
+              </div>
+
+              <div class="contact-item">
+                <strong>Contato</strong>
+                <a href="tel:+5592992087961">`92 992087961`</a>
+              </div>
+
+              <div class="contact-item">
+                <strong>Instagram</strong>
+                <a href="https://instagram.com/marlon.soares.792" target="_blank">@marlon.soares.792</a>
+              </div>
+
+              <div class="contact-item">
+                <strong>Endereço</strong>
+                <a
+                  class="map-link"
+                  href="https://www.google.com/maps/search/?api=1&query=Rua+Alberto+Mendes,+1312,+Parintins,+AM,+69153-000"
+                  target="_blank"
+                >
+                  Rua Alberto Mendes, 1312 - Parintins/AM<br />
+                  CEP: 69.153-000
+                </a>
+              </div>
+
+              <div class="contact-item">
+                <strong>Área de atendimento</strong>
+                <span>Parintins, Maués, Juruti, Santarém, cidades vizinhas e regiões próximas</span>
+              </div>
+
+              <div class="btn-row" style="margin-top:22px;">
+                <a href="https://wa.me/5592992087961?text=Ol%C3%A1%2C%20quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20grava%C3%A7%C3%A3o%20no%20MS%20Studio." target="_blank" class="btn btn-whatsapp glow-btn">
+                  <span>Solicitar atendimento</span>
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="logomsstudio.jpeg" alt="Logo MS Studio" />
+            <div>
+              <strong style="display:block;">MS Studio</strong>
+              <div class="footer-copy">
+                Gravação de toadas, ciranda, forró e ritmos amazônicos.<br />
+                © <span id="year"></span> MS Studio. Todos os direitos reservados.
+              </div>
+            </div>
+          </div>
+
+          <div class="socials">
+            <a class="social" href="#inicio" title="Topo">↑</a>
+            <a class="social" href="https://instagram.com/marlon.soares.792" target="_blank" title="Instagram">Ig</a>
+            <a class="social" href="#depoimentos" title="Depoimentos">D</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/5592992087961?text=Ol%C3%A1%2C%20quero%20gravar%20no%20MS%20Studio."
+      target="_blank"
+      aria-label="WhatsApp MS Studio"
+      title="WhatsApp MS Studio"
+    >
+      ✆
+    </a>
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const year = document.getElementById('year');
+
+    if (year) {
+      year.textContent = new Date().getFullYear();
+    }
+
+    if (menuToggle && mobileNav) {
+      menuToggle.addEventListener('click', () => {
+        mobileNav.classList.toggle('active');
+      });
+
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('active');
+        });
+      });
+    }
+
+    const glowButtons = document.querySelectorAll('.glow-btn');
+
+    glowButtons.forEach((button) => {
+      button.addEventListener('mousemove', (e) => {
+        const rect = button.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        button.style.setProperty('--mx', `${x}px`);
+        button.style.setProperty('--my', `${y}px`);
+      });
+
+      button.addEventListener('mouseleave', () => {
+        button.style.setProperty('--mx', `50%`);
+        button.style.setProperty('--my', `50%`);
+      });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, {
+      threshold: 0.14
+    });
+
+    reveals.forEach((item) => observer.observe(item));
+
+    const canvas = document.getElementById('ambientFX');
+    const ctx = canvas.getContext('2d');
+
+    let w = 0;
+    let h = 0;
+    let blobs = [];
+    let particles = [];
+
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * ratio;
+      canvas.height = h * ratio;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      createAmbientScene();
+    }
+
+    function rand(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createAmbientScene() {
+      blobs = [
+        {
+          x: w * 0.18,
+          y: h * 0.22,
+          r: Math.max(w, h) * 0.18,
+          color: '168,85,247',
+          alpha: 0.08,
+          vx: 0.04,
+          vy: 0.015
+        },
+        {
+          x: w * 0.78,
+          y: h * 0.28,
+          r: Math.max(w, h) * 0.15,
+          color: '6,182,212',
+          alpha: 0.07,
+          vx: -0.03,
+          vy: 0.02
+        },
+        {
+          x: w * 0.52,
+          y: h * 0.82,
+          r: Math.max(w, h) * 0.14,
+          color: '245,196,107',
+          alpha: 0.05,
+          vx: 0.02,
+          vy: -0.02
+        }
+      ];
+
+      particles = [];
+      const count = Math.max(18, Math.floor((w * h) / 70000));
+
+      for (let i = 0; i < count; i++) {
+        const palette = ['168,85,247', '6,182,212', '245,196,107'];
+        particles.push({
+          x: rand(0, w),
+          y: rand(0, h),
+          r: rand(1, 2.2),
+          vx: rand(-0.03, 0.03),
+          vy: rand(-0.02, 0.02),
+          alpha: rand(0.03, 0.08),
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    }
+
+    function drawBlob(blob) {
+      const gradient = ctx.createRadialGradient(blob.x, blob.y, 0, blob.x, blob.y, blob.r);
+      gradient.addColorStop(0, `rgba(${blob.color}, ${blob.alpha})`);
+      gradient.addColorStop(0.5, `rgba(${blob.color}, ${blob.alpha * 0.35})`);
+      gradient.addColorStop(1, `rgba(${blob.color}, 0)`);
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(blob.x, blob.y, blob.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawParticle(p) {
+      const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 8);
+      gradient.addColorStop(0, `rgba(${p.color}, ${p.alpha})`);
+      gradient.addColorStop(1, `rgba(${p.color}, 0)`);
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function animateAmbient() {
+      ctx.clearRect(0, 0, w, h);
+
+      blobs.forEach((blob) => {
+        blob.x += blob.vx;
+        blob.y += blob.vy;
+
+        if (blob.x < -blob.r * 0.3) blob.x = w + blob.r * 0.3;
+        if (blob.x > w + blob.r * 0.3) blob.x = -blob.r * 0.3;
+        if (blob.y < -blob.r * 0.3) blob.y = h + blob.r * 0.3;
+        if (blob.y > h + blob.r * 0.3) blob.y = -blob.r * 0.3;
+
+        drawBlob(blob);
+      });
+
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < -30) p.x = w + 30;
+        if (p.x > w + 30) p.x = -30;
+        if (p.y < -30) p.y = h + 30;
+        if (p.y > h + 30) p.y = -30;
+
+        drawParticle(p);
+      });
+
+      requestAnimationFrame(animateAmbient);
+    }
+
+    resizeCanvas();
+    animateAmbient();
+
+    window.addEventListener('resize', resizeCanvas);
+  </script>
+</body>
+</html>
